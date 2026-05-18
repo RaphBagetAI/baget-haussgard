@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaussGard - Regulatory Safe Modular Garden Planters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #0A0E1A;
+      --color-text: #F0F0F0;
+      --color-accent: #00D4FF;
+      --color-grid: #1A2035;
+      --border-radius: 8px;
+      --shadow-glow: 0 0 20px rgba(0,212,255,0.2);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4,h5,h6 {
+      margin: 0 0 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--color-accent);
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 2.75rem;
+      letter-spacing: 0.05em;
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 48px;
+      margin-bottom: 24px;
+      color: var(--color-text);
+    }
+    p {
+      margin: 0 0 20px 0;
+      max-width: 720px;
+      color: var(--color-text);
+    }
+    .container {
+      max-width: 960px;
+      width: 90vw;
+      padding: 24px 16px;
+      position: relative;
+      background-color: #11152B;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 48px;
+    }
+    .grid-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image:
+        radial-gradient(circle at 15px 15px, var(--color-grid) 1px, transparent 1px),
+        radial-gradient(circle at 40px 40px, var(--color-grid) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+    nav {
+      width: 100vw;
+      max-width: 960px;
+      padding: 20px 16px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      border-bottom: 1px solid var(--color-grid);
+      margin-bottom: 32px;
+      z-index: 10;
+      position: relative;
+    }
+    nav h1 {
+      font-size: 1.5rem;
+      color: var(--color-accent);
+      user-select: none;
+    }
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 90vw;
+      z-index: 10;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 16px auto 0 auto;
+      color: var(--color-text);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background-color: var(--color-accent);
+      border: none;
+      color: var(--color-bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      margin-top: 32px;
+      box-shadow: var(--shadow-glow);
+      transition: background-color 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #00b9e6;
+      outline: none;
+      box-shadow: 0 0 25px rgba(0,185,230,0.8);
+    }
+    form {
+      margin-top: 32px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    form label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+    form input[type="email"],
+    form input[type="text"] {
+      padding: 12px 16px;
+      font-size: 1rem;
+      border-radius: var(--border-radius);
+      border: none;
+      margin-bottom: 20px;
+      background-color: #1A2035;
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+    }
+    form input::placeholder {
+      color: #5a6a8a;
+    }
+    form button {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 14px 28px;
+      border: none;
+      border-radius: var(--border-radius);
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    form button:hover,
+    form button:focus {
+      background-color: #00b9e6;
+      outline: none;
+      box-shadow: 0 0 25px rgba(0,185,230,0.8);
+    }
+    .info-text {
+      font-size: 0.85rem;
+      color: #5a6a8a;
+      text-align: center;
+      margin-top: 12px;
+      font-family: 'Inter', sans-serif;
+    }
+    .feature-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+      margin-bottom: 48px;
+      color: var(--color-text);
+    }
+    .feature-item {
+      background-color: #11152B;
+      padding: 24px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      user-select: none;
+    }
+    .feature-item h3 {
+      color: var(--color-accent);
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .feature-item p {
+      flex-grow: 1;
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.4;
+    }
+    .image-section {
+      margin: 48px 0;
+      text-align: center;
+    }
+    .image-section img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-glow);
+      user-select: none;
+    }
+    .thank-you-message {
+      text-align: center;
+      color: #00ffdd;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .feature-block {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .container {
+        width: 95vw;
+        padding: 16px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-background"></div>
+  <nav>
+    <h1>HaussGard</h1>
+  </nav>
+  <main>
+    <section class="hero container">
+      <h1>Modular Garden Planters<br />for Narrow Balconies</h1>
+      <p>Regulatory-locked safety and optimized space for Haussmannian balconies. Protect your rental and your peace of mind with inward-only mounting planters engineered for historic Paris railings.</p>
+      <a href="#waitlist" class="btn-primary">Join the Priority Waitlist</a>
+    </section>
+
+    <section class="container feature-block" aria-label="Key Features">
+      <article class="feature-item">
+        <h3>Civil Liability Protection</h3>
+        <p>Designed with an asymmetric gravity hook and a mechanical clamp, HaussGard planters physically prevent outward mounting, ensuring compliance with Paris Police Prefecture safety ordinances and Civil Code Article 1242 liability rules.</p>
+      </article>
+      <article class="feature-item">
+        <h3>Space Optimization</h3>
+        <p>The ultra-narrow 15cm depth profile fits safely on balconies as shallow as 40cm while allowing unrestricted foot traffic and stacking of multiple modules for vertical gardening.</p>
+      </article>
+    </section>
+
+    <section class="container image-section" aria-label="Visualization of inward-only mounting system">
+      <h2>Inward-Only Mounting System</h2>
+      <img src="https://cdn.shopify.com/s/files/1/0533/2089/files/haussgard-bracket-system_1200x1200.jpg?v=1684452508" alt="HaussGard Inward-Only Modular Planter Bracket System mounted on a classic Paris railing" />
+      <p style="margin-top: 10px;">Our proprietary bracket design ensures your planters face inward, meeting strict safety regulations and preventing accidents.</p>
+    </section>
+
+    <section id="waitlist" class="container" aria-label="Priority Waitlist Form">
+      <h2>Join the Priority Waitlist</h2>
+      <form id="waitlist-form">
+        <label for="name">Name (optional)</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+        <label for="notes">Additional Notes (optional)</label>
+        <input type="text" id="notes" name="notes" placeholder="Tell us about your balcony or questions" />
+
+        <button type="submit">Join Waitlist</button>
+      </form>
+      <p class="info-text" id="form-status"></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('waitlist-form');
+    const statusText = document.getElementById('form-status');
+    const dbId = 'd1998756-e4d9-40b5-8cf4-b42aae64c409';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusText.textContent = '';
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        notes: form.notes.value.trim(),
+      };
+
+      if (!data.email) {
+        statusText.textContent = 'Email is required.';
+        statusText.style.color = 'red';
+        return;
+      }
+      try {
+        const response = await fetch(`https://app.baget.ai/api/public/databases/${dbId}/rows`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data }),
+        });
+
+        if (response.ok) {
+          statusText.textContent = 'Thanks for joining the waitlist! We will be in touch soon.';
+          statusText.style.color = '#00ffdd';
+          form.reset();
+        } else {
+          throw new Error('Failed to submit');
+        }
+      } catch (err) {
+        statusText.textContent = 'Submission failed. Please try again.';
+        statusText.style.color = 'red';
+      }
+    });
+  </script>
+</body>
+</html>
